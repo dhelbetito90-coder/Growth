@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Growth</title>
+    <style>
+        :root { --g:#1e5631; --b:#e0dcd3; --t:#2c2c2c; }
+        * { box-sizing: border-box; margin:0; padding:0; font-family:sans-serif; }
+        body { background:#f4f1ea; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+        #gt { background:#fff; padding:25px; border-radius:8px; text-align:center; width:290px; box-shadow:0 4px 10px rgba(0,0,0,.1); }
+        #gt input, #gt btn { width:100%; padding:10px; margin-bottom:8px; border-radius:4px; border:1px solid var(--b); }
+        #ap { display:none; width:100vw; height:100vh; background:#fdfbf7; }
+        .lay { display:flex; height:100vh; }
+        nav { width:200px; background:var(--g); color:#fff; padding:15px; flex-shrink:0; }
+        nav a { display:block; color:rgba(255,255,255,.7); text-decoration:none; padding:10px; border-radius:5px; cursor:pointer; }
+        nav a:hover, nav a.at { color:#fff; background:rgba(255,255,255,.15); }
+        main { flex:1; padding:25px; overflow-y:auto; }
+        .pnl { display:none; }
+        .pnl.at { display:block; }
+        .hdr { font-size:22px; color:var(--t); margin-bottom:20px; border-bottom:1px solid var(--b); padding-bottom:8px; }
+        .grd { display:grid; grid-template-columns:1.2fr 1fr; gap:15px; max-width:800px; }
+        .crd { background:#fff; border:1px solid var(--b); border-radius:6px; padding:15px; margin-bottom:12px; }
+        .itm { display:flex; align-items:center; padding:8px; border:1px solid #f0ede6; border-radius:5px; margin-bottom:8px; }
+        .pbr { height:8px; background:#eaddca; border-radius:4px; overflow:hidden; margin-top:10px; }
+        .pfi { width:0%; height:100%; background:var(--g); transition:width .3s; }
+        .row { display:flex; padding:12px; border-bottom:1px solid var(--b); color:var(--t); text-decoration:none; }
+        .txa { width:100%; height:80px; padding:8px; border:1px solid var(--b); border-radius:5px; resize:none; margin:8px 0; }
+        .btn { background:var(--g); color:#fff; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; }
+        .fed { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+        .fit { background:#fff; border:1px solid var(--b); border-left:4px solid var(--g); padding:10px; border-radius:0 5px 5px 0; }
+        .trm { background:#0b0f19; color:#4af626; padding:15px; border-radius:5px; font-family:monospace; min-height:150px; margin-top:12px; }
+    </style>
+</head>
+<body>
+<div id="gt">
+  <h4 style="margin-bottom:12px;color:var(--g)">Growth Gateway</h4>
+  <input type="password" id="pw" placeholder="Password..." onkeydown="if(event.key==='Enter')ak()">
+  <button class="btn" style="width:100%" onclick="ak()">Unlock</button>
+  <p id="er" style="color:red;font-size:11px;display:none;margin-top:5px;">Denied.</p>
+</div>
+<div id="ap"><div class="lay">
+  <nav><h3 style="margin-bottom:15px">🌿 Growth</h3>
+    <a class="lk at" onclick="v('ds',this)">📊 Dashboard</a><a class="lk" onclick="v('cr',this)">📚 Courses</a>
+    <a class="lk" onclick="v('jn',this)">🙏 Journal</a><a class="lk" onclick="v('sy',this)">⚙️ System</a>
+    <a class="lk" onclick="v('if',this)">ℹ️ Info</a>
+  </nav>
+  <main>
+    <div id="v-ds" class="pnl at"><h1 class="hdr">Progress Tracker</h1>
+      <div class="grd"><div class="crd"><h4>Daily Tasks</h4><br>
+        <label class="itm"><input type="checkbox" id="task0" onchange="cl()"><span style="margin-left:8px">Daily Devotional</span></label>
+        <label class="itm"><input type="checkbox" id="task1" onchange="cl()"><span style="margin-left:8px">Science Module</span></label>
+        <label class="itm"><input type="checkbox" id="task2" onchange="cl()"><span style="margin-left:8px">Math Assessment</span></label>
+        <label class="itm"><input type="checkbox" id="task3" onchange="cl()"><span style="margin-left:8px">Prayer Reflection</span></label>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:#757575"><span>Yield</span><span id="pt">0%</span></div>
+        <div class="pbr"><div id="fl" class="pfi"></div></div>
+      </div><div>
+        <div class="crd"><h5>🔥 Streak</h5><h3>5 Days</h3></div><div class="crd"><h5>🏅 Badges</h5><h3>3 Earned</h3></div>
+      </div></div>
+    </div>
+    <div id="v-cr" class="pnl"><h1 class="hdr">Subjects</h1>
+      <div class="crd" style="padding:0;max-width:500px;">
+        <div class="row"><span>📖</span><strong style="flex:1;margin-left:12px">Bible Devotions</strong><span>➔</span></div>
+        <div class="row"><span>🤝</span><strong style="flex:1;margin-left:12px">Character Goals</strong><span>➔</span></div>
+        <div class="row"><span>🔬</span><strong style="flex:1;margin-left:12px">Science Modules</strong><span>➔</span></div>
+        <div class="row"><span>📐</span><strong style="flex:1;margin-left:12px">Math Logic</strong><span>➔</span></div>
+      </div>
+    </div>
+    <div id="v-jn" class="pnl"><h1 class="hdr">Live Prayer Journal</h1>
+      <div class="crd" style="max-width:500px;"><small style="font-weight:bold">Write thoughts...</small>
+        <textarea id="ji" class="txa" placeholder="Type here..."></textarea><button class="btn" onclick="aj()">Save</button>
+        <div id="fd" class="fed"></div>
+      </div>
+    </div>
+    <div id="v-sy" class="pnl"><h1 class="hdr">Core Diagnostics</h1>
+      <button class="btn" style="background:#06c" onclick="dg()">🔄 Sync Test</button><div id="tm" class="trm">&gt; Ready...</div>
+    </div>
+    <div id="v-if" class="pnl"><h1 class="hdr">App Info</h1>
+      <div class="crd" style="max-width:500px;">
+        <h4>What is Growth?</h4><p style="color:#555;margin:4px 0 12px 0;font-size:14px;">Academic milestones mixed with value loops.</p>
+        <h4 style="margin-top:12px;">Group Details</h4><p style="color:#555;margin:4px 0 12px 0;font-size:14px;">Group 1 | Grade & Section: 7-Mangga</p>
+      </div>
+    </div>
+  </main>
+</div></div>
+<script>
+function ak(){if(document.getElementById('pw').value==="mangga_growth_2026"){document.getElementById('gt').style.display='none';document.getElementById('ap').style.display='block';rl();}else{document.getElementById('er').style.display='block';}}
+function v(t,e){document.querySelectorAll('.lk').forEach(i=>i.classList.remove('at'));document.querySelectorAll('.pnl').forEach(p=>p.classList.remove('at'));e.classList.add('at');document.getElementById('v-'+t).classList.add('at');}
+function cl(){let cb=document.getElementById('v-ds').querySelectorAll('input'),c=0;cb.forEach((x,index)=>{if(x.checked){c++;localStorage.setItem('g_t_'+index,'1');}else{localStorage.removeItem('g_t_'+index);}});let p=cb.length?Math.round((c/cb.length)*100):0;document.getElementById('pt').innerText=p+'%';document.getElementById('fl').style.width=p+'%';}
+function rl(){let cb=document.getElementById('v-ds').querySelectorAll('input');cb.forEach((x,index)=>{if(localStorage.getItem('g_t_'+index)==='1')x.checked=true;});cl();let j=JSON.parse(localStorage.getItem('g_j'))||[];let f=document.getElementById('fd');f.innerHTML='';if(j.length===0){f.innerHTML=`<div class="fit"><b style="color:var(--g)">[08:48 PM]:</b> heavenly father, thank you... amen</div>`;}else{j.forEach(e=>{let div=document.createElement('div');div.className='fit';div.innerHTML=e;f.appendChild(div);});}}
+function aj(){let txt=document.getElementById('ji').value.trim();if(!txt)return;let d=new Date(),h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),a=h>=12?'PM':'AM';h=h%12||12;let timestamp=`<b style="color:var(--g)">[${String(h).padStart(2,'0')}:${m} ${a}]:</b> ${txt.replace(/</g,"&lt;").replace(/>/g,"&gt;")}`;let j=JSON.parse(localStorage.getItem('g_j'))||[];j.unshift(timestamp);localStorage.setItem('g_j',stringify=JSON.stringify(j));let div=document.createElement('div');div.className='fit';div.innerHTML=timestamp;let f=document.getElementById('fd');f.insertBefore(div,f.firstChild);document.getElementById('ji').value='';}
+function dg(){let t=document.getElementById('tm'),l=["Connecting...","➔ DB Check... OK","➔ Sync Protocols... OK","SUCCESS!"],i=0;t.innerHTML="";let iv=setInterval(()=>{if(i<l.length){t.innerHTML+=`<div>${l[i++]}</div>`;}else{clearInterval(iv);}},250);}
+</script>
+</body>
+</html>
+
